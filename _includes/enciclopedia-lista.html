@@ -1,0 +1,35 @@
+{%- comment -%}
+GUIDA-SVILUPPO: ELENCO ENCICLOPEDICO dell'enciclopedia (collection _enciclopedia/, filtro opzionale include.cat): indice alfabetico A-Z, ricerca live (titolo, nome scientifico, proprieta) e voci raggruppate per iniziale.
+Usato da _pages/enciclopedia*.md. Non contiene testi di schede: legge solo le schede. Stili e script qui dentro.
+{%- endcomment -%}
+{% assign schede = site.enciclopedia %}{% if include.cat %}{% assign schede = schede | where: "categoria", include.cat %}{% endif %}{% assign schede = schede | sort_natural: "title" %}
+{% assign gruppi = schede | group_by_exp: "s", "s.title | slice: 0 | upcase" %}
+<style>
+.erb{max-width:980px;margin:0 auto}
+.erb-q{width:100%;padding:.7rem 1rem;border:1px solid #cfcfcf;border-radius:8px;font-size:1rem;box-sizing:border-box}
+.erb-az{display:flex;flex-wrap:wrap;gap:.3rem;margin:1rem 0}
+.erb-az a,.erb-az span{min-width:2rem;text-align:center;padding:.3rem .45rem;border-radius:6px;font-weight:700;font-size:.95rem}
+.erb-az a{background:#e3edf3;color:#222;text-decoration:none}
+.erb-az a:hover{background:var(--gc-acc,#1f5f8b);color:#fff}
+.erb-az span{color:#bbb}
+.erb-n{color:#666;font-size:.9rem;margin:.2rem 0 1rem}
+.erb-g h2{border-bottom:2px solid #e3e3e3;padding-bottom:.2rem;margin:1.6rem 0 .6rem;font-size:1.5rem}
+.erb-g ul{list-style:none;margin:0;padding:0;columns:2;column-gap:2rem}
+.erb-g li{break-inside:avoid;margin:0 0 .9rem;line-height:1.4}
+.erb-g li b{font-size:1.05rem}
+.erb-g li span{display:block;font-size:.9rem;color:#555}
+@media(max-width:700px){.erb-g ul{columns:1}}
+</style>
+<div class="erb">
+<input type="search" id="erb-q" class="erb-q" placeholder="Cerca una scheda, un pesce o un nome scientifico" aria-label="Cerca nell'enciclopedia">
+<nav class="erb-az" aria-label="Indice alfabetico">{% assign lettere = "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z" | split: " " %}{% for l in lettere %}{% assign g = gruppi | where: "name", l | first %}{% if g %}<a href="#erb-{{ l }}">{{ l }}</a>{% else %}<span>{{ l }}</span>{% endif %}{% endfor %}</nav>
+<p class="erb-n"><span id="erb-cnt">{{ schede.size }}</span> schede</p>
+{% for g in gruppi %}<section class="erb-g" id="erb-{{ g.name }}"><h2>{{ g.name }}</h2><ul>{% for s in g.items %}<li data-q="{{ s.title | append: ' ' | append: s.scientifico | append: ' ' | append: s.categoria | downcase | escape }}"><a href="{{ s.url | relative_url }}"><b>{{ s.title }}</b></a>{% if s.scientifico %} <i>{{ s.scientifico }}</i>{% endif %}{% if s.description %}<span>{{ s.description | strip_html | truncatewords: 22 }}</span>{% endif %}</li>{% endfor %}</ul></section>{% endfor %}
+{% if schede.size == 0 %}<p>Le prime schede arriveranno presto.</p>{% endif %}
+</div>
+<script>
+(function(){var q=document.getElementById('erb-q'),c=document.getElementById('erb-cnt');if(!q)return;
+q.addEventListener('input',function(){var t=q.value.toLowerCase().trim(),n=0;
+document.querySelectorAll('.erb-g').forEach(function(s){var v=0;s.querySelectorAll('li').forEach(function(li){var ok=!t||li.getAttribute('data-q').indexOf(t)>-1;li.style.display=ok?'':'none';if(ok)v++;});s.style.display=v?'':'none';n+=v;});
+c.textContent=n;});})();
+</script>

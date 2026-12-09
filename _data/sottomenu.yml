@@ -31,3 +31,18 @@
 # Per levare una tendina: cancella il blocco, la voce torna un link normale.
 # Documentazione del funzionamento: commento in testa a _includes/masthead.html.
 # =====================================================================================
+
+Enciclopedia:
+  - title: "Tutta l'enciclopedia"
+    url: /enciclopedia/
+  - divider: true
+  - title: "Pesci"
+    url: /enciclopedia/pesci/
+  - title: "Canne da pesca"
+    url: /enciclopedia/canne-da-pesca/
+  - title: "Mulinelli"
+    url: /enciclopedia/mulinelli/
+  - title: "Esche e artificiali"
+    url: /enciclopedia/esche/
+  - title: "Tecniche di pesca"
+    url: /enciclopedia/tecniche/

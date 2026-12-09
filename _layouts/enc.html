@@ -1,0 +1,32 @@
+---
+layout: single
+---
+{%- comment -%}
+GUIDA-SVILUPPO: LAYOUT "enc" = scheda enciclopedica (collection _enciclopedia/, categorie in _data/enciclopedia.yml). Estende "single".
+Front matter letto: categoria (slug), scientifico, habitat, tecniche, esche (separate da virgola), description. Campi vuoti = riga non mostrata.
+Si modifica da admin > Enciclopedia. NON mettere testi specifici di una scheda qui.
+{%- endcomment -%}
+{% assign cat = site.data.enciclopedia | where: "slug", page.categoria | first %}
+<style>
+.erba-box{float:right;width:300px;max-width:100%;margin:0 0 1.2rem 1.6rem;border:1px solid #d9d9d9;border-radius:8px;background:#f5f8fa;font-size:.92rem;line-height:1.45;overflow:hidden}
+.erba-box-t{background:var(--gc-acc,#1f5f8b);color:#fff;font-weight:700;text-align:center;padding:.6rem .8rem}
+.erba-box dl{margin:0;padding:.4rem .9rem .7rem}
+.erba-box dt{font-weight:700;font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;color:#555;margin-top:.7rem}
+.erba-box dd{margin:.1rem 0 0}
+.erba-tag{display:inline-block;background:#e3edf3;border-radius:999px;padding:.1rem .6rem;margin:.15rem .2rem 0 0;font-size:.85rem}
+.erba-nota{clear:both;margin-top:2rem;padding:.8rem 1rem;border:1px solid #e0e0e0;border-radius:8px;background:#fafafa;font-size:.9rem;color:#555}
+@media(max-width:700px){.erba-box{float:none;width:auto;margin:0 0 1.2rem}}
+</style>
+<aside class="erba-box" aria-label="Scheda">
+<div class="erba-box-t">{{ page.title }}</div>
+<dl>
+{% if cat %}<dt>Categoria</dt><dd><a href="{{ '/enciclopedia/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.titolo }}</a></dd>{% endif %}
+{% if page.scientifico %}<dt>Nome scientifico</dt><dd><i>{{ page.scientifico }}</i></dd>{% endif %}
+{% if page.habitat %}<dt>Habitat e ambiente</dt><dd>{{ page.habitat }}</dd>{% endif %}
+{% if page.tecniche %}<dt>Tecniche</dt><dd>{% assign t1 = page.tecniche | split: "," %}{% for p in t1 %}<span class="erba-tag">{{ p | strip }}</span>{% endfor %}</dd>{% endif %}
+{% if page.esche %}<dt>Esche</dt><dd>{% assign t2 = page.esche | split: "," %}{% for p in t2 %}<span class="erba-tag">{{ p | strip }}</span>{% endfor %}</dd>{% endif %}
+</dl>
+</aside>
+{{ content }}
+<p class="erba-nota"><b>Nota.</b> Informazioni a scopo divulgativo. Prima di pescare verifica regolamenti locali, licenza, misure minime e periodi di divieto della tua zona.</p>
+<p><a href="{{ '/enciclopedia/' | relative_url }}">&larr; Tutta l'enciclopedia</a></p>

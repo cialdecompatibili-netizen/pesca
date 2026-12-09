@@ -1,0 +1,16 @@
+# Categorie dell'enciclopedia (slug = valore del campo "categoria" nelle schede di _enciclopedia/)
+- slug: pesci
+  titolo: "Pesci"
+  desc: "Specie d'acqua dolce e di mare: dove vivono, come si pescano."
+- slug: canne-da-pesca
+  titolo: "Canne da pesca"
+  desc: "Tipi di canna, lunghezze, azioni e quando usarle."
+- slug: mulinelli
+  titolo: "Mulinelli"
+  desc: "Mulinelli fissi, rotanti e da traina: differenze e usi."
+- slug: esche
+  titolo: "Esche e artificiali"
+  desc: "Esche naturali, vivi e artificiali per ogni tecnica."
+- slug: tecniche
+  titolo: "Tecniche di pesca"
+  desc: "Spinning, bolognese, surfcasting, mosca e altre tecniche."

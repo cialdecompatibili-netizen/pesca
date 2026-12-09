@@ -6,9 +6,10 @@
 (function(){
 const C={
   servizi:{dir:'_servizi',nome:'Servizio',plur:'Servizi',icon:'🛠',ord:'ordine',ordLabel:'Ordine (1 = primo)'},
-  progetti:{dir:'_progetti',nome:'Progetto',plur:'Progetti',icon:'🏗',ord:'importance',ordLabel:'Importanza (1 = primo)'}
+  progetti:{dir:'_progetti',nome:'Progetto',plur:'Progetti',icon:'🏗',ord:'importance',ordLabel:'Importanza (1 = primo)'},
+  enciclopedia:{dir:'_enciclopedia',nome:'Scheda',plur:'Enciclopedia',icon:'\uD83D\uDCD6',ord:'ordine',ordLabel:'Ordine (vuoto = alfabetico)',layout:'enc',campi:[['categoria','Categoria (pesci, canne-da-pesca, mulinelli, esche, tecniche)'],['scientifico','Nome scientifico'],['habitat','Habitat e ambiente'],['tecniche','Tecniche (separate da virgola)'],['esche','Esche (separate da virgola)']]}
 };
-const st={servizi:{path:null},progetti:{path:null}};
+const st={servizi:{path:null},progetti:{path:null},enciclopedia:{path:null}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"');
 const slug=t=>t.toLowerCase().replace(/[àáâ]/g,'a').replace(/[èéê]/g,'e').replace(/[ìí]/g,'i').replace(/[òó]/g,'o').replace(/[ùú]/g,'u').replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-');
@@ -30,7 +31,7 @@ function build(k){
         <div class="field"><label>${c.ordLabel}</label><input type="number" id="c-${k}-ord" placeholder="1"></div>
         <div class="field"><label>Mostra in home</label><select id="c-${k}-home"><option value="true">Sì</option><option value="false">No</option></select></div>
       </div>
-      <div class="field"><label>Descrizione breve <span class="hint" style="display:inline">mostrata nella card in home</span></label><input type="text" id="c-${k}-desc"></div>
+      ${(c.campi||[]).map(f=>`<div class="field"><label>${f[1]}</label><input type="text" id="c-${k}-${f[0]}"></div>`).join('')}<div class="field"><label>Descrizione breve <span class="hint" style="display:inline">mostrata nella card in home</span></label><input type="text" id="c-${k}-desc"></div>
       <div class="field"><label>Titolo SEO <span class="hint" style="display:inline">titolo per Google, max 60 caratteri</span></label><input type="text" id="c-${k}-seot"></div>
       <div class="field"><label>Descrizione SEO <span class="hint" style="display:inline">testo sotto il titolo su Google, max 155 caratteri</span></label><input type="text" id="c-${k}-seod"></div>
       <div class="field"><label>Domande frequenti <span class="hint" style="display:inline">una per riga, nel formato: Domanda | Risposta</span></label><textarea class="sm" id="c-${k}-faq" style="min-height:140px"></textarea></div>
@@ -45,12 +46,12 @@ function build(k){
 function init(){
   const main=document.querySelector('main.main'); if(!main)return;
   const shop=[...document.querySelectorAll('.nav-label')].find(e=>e.textContent.trim()==='Impostazioni');
-  let nav='<div class="nav-label">Servizi e lavori svolti</div>';
+  let nav='<div class="nav-label">Servizi e lavori svolti</div>', nav2='<div class="nav-label">Enciclopedia</div>';
   for(const k in C){
     main.insertAdjacentHTML('beforeend',build(k));
-    nav+=`<button class="nav-item" onclick="collShow('${k}',this)"><span class="icon">${C[k].icon}</span>${C[k].plur}</button>`;
+    (k==='enciclopedia'?(x=>{nav2+=x}):(x=>{nav+=x}))(`<button class="nav-item" onclick="collShow('${k}',this)"><span class="icon">${C[k].icon}</span>${C[k].plur}</button>`);
   }
-  if(shop)shop.insertAdjacentHTML('beforebegin',nav);
+  if(shop)shop.insertAdjacentHTML('beforebegin',nav+nav2);
 }
 
 window.collShow=function(k,btn){
@@ -102,7 +103,7 @@ function vista(k,titolo){
   showMsg(`c-${k}-msg`,'',''); window.scrollTo({top:0,behavior:'smooth'});
 }
 window.collNuovo=function(k){
-  ['title','ord','desc','seot','seod','faq','corpo'].forEach(f=>$(`c-${k}-${f}`).value=''); $(`c-${k}-home`).value='true'; ['fkw','foto','chips'].forEach(x=>{if($(`c-${k}-${x}`))$(`c-${k}-${x}`).value='';});
+  ['title','ord','desc','seot','seod','faq','corpo'].forEach(f=>$(`c-${k}-${f}`).value='');(C[k].campi||[]).forEach(f=>{$(`c-${k}-${f[0]}`).value='';}); $(`c-${k}-home`).value='true'; ['fkw','foto','chips'].forEach(x=>{if($(`c-${k}-${x}`))$(`c-${k}-${x}`).value='';});
   st[k].path=null; vista(k,'Nuovo '+C[k].nome.toLowerCase());
 };
 window.collModifica=async function(k,path){
