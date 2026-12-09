@@ -1,4 +1,4 @@
-# =====================================================================================
+﻿# =====================================================================================
 # _config.yml  -  UNICO PUNTO DA CAMBIARE PER CLONARE IL TEMPLATE SU UN NUOVO SITO
 # (mistraltemplate1, vedi CLAUDE.md e PROGETTO_TEMPLATE.md)
 #
@@ -93,6 +93,9 @@ collections:
   progetti:
     output: true
     permalink: /progetti/:name/
+  enciclopedia:
+    output: true
+    permalink: /enciclopedia/:name/
 
 # _pages/ contiene le pagine del sito (il tema non le vede se non e' elencata qui).
 include:
@@ -111,6 +114,14 @@ footer:
 # --- DEFAULTS (front matter automatico per path/tipo) ----------------------------------
 # ORDINE IMPORTANTE: gli scope piu' specifici (lingue) stanno SOPRA lo scope generale path "".
 defaults:
+  - scope:
+      path: ""
+      type: enciclopedia
+    values:
+      layout: enc
+      author_profile: false
+      share: false
+      related: false
   # LANG-DEFAULTS (l'admin aggiunge qui gli scope delle lingue: path = cartella lingua)
   - scope:
       path: "en"
